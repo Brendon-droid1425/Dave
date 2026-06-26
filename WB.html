@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta charset='UTF-8'/>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:skin><![CDATA[
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      color: #1a2310;
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 5px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .tag-green { background: #dcfce7; color: #166534; }
+    .tag-amber { background: #fef3c7; color: #92400e; }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo { font-size: 17px; font-weight: 700; color: #111827; }
+    .logo span { color: #2563eb; }
+    nav ul { list-style: none; display: flex; gap: 20px; }
+    nav a { font-size: 14px; color: #6b7280; }
+    nav a:hover { color: #111827; }
+
+    .hero {
+      background: #fff;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: #dcfce7;
+      color: #166534;
+      padding: 4px 12px;
+      border-radius: 5px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 560px;
+      margin: 0 auto 12px;
+      color: #111827;
+    }
+    .hero p {
+      font-size: 15px;
+      color: #6b7280;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .featured {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+    .featured-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      display: block;
+    }
+    .featured-body {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .featured-body h2 { font-size: 22px; font-weight: 700; line-height: 1.35; color: #111827; }
+    .featured-body p { font-size: 15px; color: #6b7280; line-height: 1.7; }
+    .read-btn {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      background: #2563eb;
+      padding: 9px 20px;
+      border-radius: 6px;
+      margin-top: 6px;
+      width: fit-content;
+    }
+    .read-btn:hover { background: #1d4ed8; color: #fff; }
+    .card-meta { font-size: 11px; color: #9ca3af; }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b7280;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .posts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+    }
+    .card-top { height: 4px; }
+    .card-body { padding: 16px; }
+    .card-body h3 { font-size: 15px; font-weight: 700; line-height: 1.35; margin: 8px 0 6px; color: #111827; }
+    .card-body p { font-size: 13px; color: #6b7280; line-height: 1.6; margin-bottom: 12px; }
+    .card-source { font-size: 10px; color: #9ca3af; margin-bottom: 8px; }
+    .card-link { font-size: 12px; font-weight: 600; color: #2563eb; }
+    .card-link:hover { text-decoration: underline; }
+
+    .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+    .widget {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .widget h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: #111827; }
+    .widget p { font-size: 13px; color: #6b7280; line-height: 1.65; }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #dcfce7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
+    .newsletter input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 5px;
+      background: #f9fafb;
+      color: #111827;
+      font-size: 13px;
+      margin: 8px 0;
+    }
+    .newsletter button {
+      width: 100%;
+      padding: 9px;
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+      border-radius: 5px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .newsletter button:hover { background: #bfdbfe; }
+
+    .quick-list {
+      padding-left: 16px;
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 2.2;
+    }
+
+    .streams { margin-top: 32px; }
+    .streams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .stream-card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+      border-top: 3px solid;
+    }
+    .stream-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: #111827; }
+    .stream-card p { font-size: 12px; color: #6b7280; line-height: 1.55; }
+    .stream-badge {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    footer {
+      background: #111827;
+      border-top: 1px solid #374151;
+      text-align: center;
+      padding: 24px;
+      margin-top: 32px;
+      font-size: 13px;
+      color: #9ca3af;
+    }
+    footer strong { color: #f9fafb; }
+    footer a { color: #9ca3af; margin: 0 8px; }
+    footer a:hover { color: #f9fafb; }
+    .footer-links { margin-top: 10px; }
+    .footer-copy { margin-top: 10px; }
+
+    @media (max-width: 640px) {
+      .featured-img { height: 200px; }
+      .main-grid { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+
+  ]]></b:skin>
+</head>
+<body>
+
+<b:section id='header' class='header' maxwidgets='1' showaddelement='no'>
+  <b:widget id='HTML1' locked='true' title='Header' type='HTML'>
+    <b:includable id='main'>
+      <header>
+        <div class='logo'>EduFund<span> Blog</span></div>
+        <nav>
+          <ul>
+            <li><a href='/'>Home</a></li>
+            <li><a href='/'>Articles</a></li>
+            <li><a href='/'>About</a></li>
+            <li><a href='/'>Contact</a></li>
+          </ul>
+        </nav>
+      </header>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<b:section id='hero' class='hero-section' maxwidgets='1' showaddelement='no'>
+  <b:widget id='HTML2' locked='true' title='Hero' type='HTML'>
+    <b:includable id='main'>
+      <div class='hero'>
+        <div class='hero-badge'>Knowledge Hub</div>
+        <h1>Financing Schools and Generating Income</h1>
+        <p>Practical strategies and real-world ideas to help schools secure sustainable funding, written by a student who cares.</p>
+      </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<b:section id='main' class='main-section' maxwidgets='10' showaddelement='yes'>
+  <b:widget id='HTML3' locked='false' title='Main Content' type='HTML'>
+    <b:includable id='main'>
+      <div class='page'>
+
+        <div class='featured'>
+          <img
+            src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&amp;auto=format&amp;fit=crop'
+            alt='School building representing education funding'
+            class='featured-img'
+          />
+          <div class='featured-body'>
+            <span class='tag tag-green'>Featured</span>
+            <p class='card-meta'>Discovery Education · 2025</p>
+            <h2>How Schools Can Build a Diversified Income Portfolio</h2>
+            <p>Relying on one grant is no longer enough. Learn how schools combine public funding, partnerships, and enterprise to stay financially strong and serve every student.</p>
+            <a href='https://www.discoveryeducation.com/resources/featured-topics/education-funding/' target='_blank' class='read-btn'>Read article</a>
+          </div>
+        </div>
+
+        <div class='main-grid'>
+
+          <div>
+            <div class='section-title'>Recent articles</div>
+            <div class='posts'>
+
+              <div class='card'>
+                <img src='https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&amp;auto=format&amp;fit=crop' alt='Government grants for schools'/>
+                <div class='card-top' style='background:#2563eb;'></div>
+                <div class='card-body'>
+                  <span class='tag'>Grants</span>
+                  <h3>Navigating Government Grants</h3>
+                  <p>Eligibility, timelines, and how to write a winning proposal for your school.</p>
+                  <p class='card-source'>Source: Imagine Learning</p>
+                  <a href='https://www.imaginelearning.com/resources/funding-intelligence/' target='_blank' class='card-link'>Read more</a>
+                </div>
+              </div>
+
+              <div class='card'>
+                <img src='https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&amp;auto=format&amp;fit=crop' alt='School fundraising campaign'/>
+                <div class='card-top' style='background:#16a34a;'></div>
+                <div class='card-body'>
+                  <span class='tag tag-green'>Fundraising</span>
+                  <h3>Running a School Capital Campaign</h3>
+                  <p>Set realistic targets, engage donors, and maintain momentum to raise millions.</p>
+                  <p class='card-source'>Source: DonorSearch</p>
+                  <a href='https://www.donorsearch.net/capital-campaigns-guide/' target='_blank' class='card-link'>Read more</a>
+                </div>
+              </div>
+
+              <div class='card'>
+                <img src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&amp;auto=format&amp;fit=crop' alt='School sports hall facility hire'/>
+                <div class='card-top' style='background:#d97706;'></div>
+                <div class='card-body'>
+                  <span class='tag tag-amber'>Enterprise</span>
+                  <h3>Monetising School Facilities</h3>
+                  <p>Sports halls, theatres, and kitchens can generate real income after school hours.</p>
+                  <p class='card-source'>Source: Teachers Institute</p>
+                  <a href='https://teachers.institute/school-governance-and-financial-management/schools-generate-income-rent-subscription/' target='_blank' class='card-link'>Read more</a>
+                </div>
+              </div>
+
+              <div class='card'>
+                <img src='https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=600&amp;auto=format&amp;fit=crop' alt='Corporate partnership for schools'/>
+                <div class='card-top' style='background:#2563eb;'></div>
+                <div class='card-body'>
+                  <span class='tag'>Partnerships</span>
+                  <h3>Corporate Sponsorship That Lasts</h3>
+                  <p>How to find and keep business partners who do more than just write cheques.</p>
+                  <p class='card-source'>Source: Number Analytics</p>
+                  <a href='https://www.numberanalytics.com/blog/corporate-sponsorship-schools-guide' target='_blank' class='card-link'>Read more</a>
+                </div>
+              </div>
+
+              <div class='card'>
+                <img src='https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?w=600&amp;auto=format&amp;fit=crop' alt='Crowdfunding for schools online'/>
+                <div class='card-top' style='background:#16a34a;'></div>
+                <div class='card-body'>
+                  <span class='tag tag-green'>Digital</span>
+                  <h3>Crowdfunding for Schools</h3>
+                  <p>Platforms, pitfalls, and storytelling techniques that convert visitors into donors.</p>
+                  <p class='card-source'>Source: UNESCO</p>
+                  <a href='https://www.unesco.org/en/dtc-finance-toolkit-factsheets/crowdfunding' target='_blank' class='card-link'>Read more</a>
+                </div>
+              </div>
+
+              <div class='card'>
+                <img src='https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&amp;auto=format&amp;fit=crop' alt='Alumni giving programme for schools'/>
+                <div class='card-top' style='background:#d97706;'></div>
+                <div class='card-body'>
+                  <span class='tag tag-amber'>Alumni</span>
+                  <h3>Building an Alumni Giving Programme</h3>
+                  <p>Map your network, cultivate relationships, and make giving easy and meaningful.</p>
+                  <p class='card-source'>Source: Nucleus Finance</p>
+                  <a href='https://nucleuscommercialfinance.com/blog/top-funding-solutions-for-educational-institutions/' target='_blank' class='card-link'>Read more</a>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class='sidebar'>
+
+            <div class='widget'>
+              <div class='avatar'>D</div>
+              <h3>About the author</h3>
+              <p>Hi, my name is David. I am a 15-year-old science student in Ghana writing this blog to help struggling schools secure the funds they need to thrive.</p>
+            </div>
+
+            <div class='widget newsletter'>
+              <h3>Stay in the loop</h3>
+              <p>Get new articles delivered to your inbox.</p>
+              <input type='text' placeholder='your@email.com'/>
+              <button type='button'>Subscribe</button>
+            </div>
+
+            <div class='widget'>
+              <h3>Quick income ideas</h3>
+              <ul class='quick-list'>
+                <li>Government capitation grants</li>
+                <li>Facility hire on weekends</li>
+                <li>Corporate sponsorships</li>
+                <li>School farm or garden</li>
+                <li>Alumni giving programme</li>
+                <li>Crowdfunding campaigns</li>
+              </ul>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class='streams'>
+          <div class='section-title'>Income streams at a glance</div>
+          <div class='streams-grid'>
+
+            <div class='stream-card' style='border-top-color:#2563eb;'>
+              <h4>Government funding</h4>
+              <p>Core budgets and capitation grants are the primary source for most schools.</p>
+              <span class='stream-badge'>High volume</span>
+            </div>
+
+            <div class='stream-card' style='border-top-color:#16a34a;'>
+              <h4>Corporate partners</h4>
+              <p>Sponsorships, donations, and bursaries from local businesses.</p>
+              <span class='stream-badge'>Relationship-driven</span>
+            </div>
+
+            <div class='stream-card' style='border-top-color:#d97706;'>
+              <h4>Facility hire</h4>
+              <p>Evening and weekend rental of halls, theatres, and classrooms.</p>
+              <span class='stream-badge'>Low overhead</span>
+            </div>
+
+            <div class='stream-card' style='border-top-color:#db2777;'>
+              <h4>Training services</h4>
+              <p>Sell CPD and specialist consultancy to other schools nearby.</p>
+              <span class='stream-badge'>Growing demand</span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+<b:section id='footer' class='footer-section' maxwidgets='1' showaddelement='no'>
+  <b:widget id='HTML4' locked='true' title='Footer' type='HTML'>
+    <b:includable id='main'>
+      <footer>
+        <strong>EduFund Blog</strong> by David · Empowering schools with financial knowledge
+        <div class='footer-links'>
+          <a href='/'>Home</a>
+          <a href='/'>Articles</a>
+          <a href='/'>About</a>
+          <a href='/'>Contact</a>
+        </div>
+        <p class='footer-copy'>2026 EduFund Blog. All rights reserved.</p>
+      </footer>
+    </b:includable>
+  </b:widget>
+</b:section>
+
+</body>
+</html>
